@@ -1,4 +1,14 @@
 <resources>
     <string name="app_name">SocityGameScore</string>
     <string name="liste_des_jeux">Liste des jeux</string>
+    <string name="faraway_score">Faraway Score</string>
+    <string name="score">TODO</string>
+    <string name="launchfarawayscire">launchfarawayscire</string>
+    <string name="d_finir_les_joueurs">définir les joueurs</string>
+    <string name="nombre_de_joueur">Nombre de joueur:</string>
+    <string name="valider">Valider</string>
+    <string name="_2_6">2 - 6</string>
+    <string name="sauvegarder_score">Sauvegarder score</string>
+    <string name="historique">historique</string>
+    <string name="historique_des_parties">Historique des parties</string>
 </resources>

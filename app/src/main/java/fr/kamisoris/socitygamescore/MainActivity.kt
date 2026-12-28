@@ -1,7 +1,6 @@
 package fr.kamisoris.socitygamescore
 
 import android.os.Bundle
-import android.view.View
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -13,7 +12,7 @@ class MainActivity : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
         findViewById<android.widget.ImageButton>(R.id.farawayscore).setOnClickListener {
-            startActivity(android.content.Intent(this, FarawayActivity::class.java))
+            startActivity(android.content.Intent(this, SetupPlayerActivity::class.java))
         }
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
@@ -21,6 +20,10 @@ class MainActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+        findViewById<android.widget.Button>(R.id.historique).setOnClickListener {
+            startActivity(android.content.Intent(this, HistoriqueActivity::class.java))
+        }
+
     }
 
 }
