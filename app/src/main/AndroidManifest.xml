@@ -21,27 +21,31 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity android:name=".SetupPlayerActivity"
+        <activity
+            android:name=".SetupPlayerActivity"
             android:exported="false"
-            android:windowSoftInputMode="adjustResize"
-            >
+            android:windowSoftInputMode="adjustResize">
 
         </activity>
         <activity
-            android:name="FarawayActivity"
+            android:name=".FarawayActivity"
             android:exported="false"
-            android:windowSoftInputMode="adjustResize"
+            android:windowSoftInputMode="adjustResize">
 
-            >
         </activity>
         <activity
-            android:name="HistoriqueActivity"
+            android:name=".HistoriqueActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize"
+            tools:ignore="Instantiatable">
 
+        </activity>
+        <activity
+            android:name=".FlowerActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize"
             tools:ignore="Instantiatable">
         </activity>
-
         <meta-data
             android:name="preloaded_fonts"
             android:resource="@array/preloaded_fonts" />

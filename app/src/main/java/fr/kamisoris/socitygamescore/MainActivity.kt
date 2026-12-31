@@ -1,6 +1,8 @@
 package fr.kamisoris.socitygamescore
 
+import android.content.Intent
 import android.os.Bundle
+import android.widget.ImageButton
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -11,8 +13,11 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
-        findViewById<android.widget.ImageButton>(R.id.farawayscore).setOnClickListener {
-            startActivity(android.content.Intent(this, SetupPlayerActivity::class.java))
+        findViewById<ImageButton>(R.id.farawayscore).setOnClickListener {
+            startActivity(Intent(this, SetupPlayerActivity::class.java))
+        }
+        findViewById<ImageButton>(R.id.Flowerscore).setOnClickListener {
+            lancerSetup("FLOWERS")
         }
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
@@ -21,9 +26,13 @@ class MainActivity : AppCompatActivity() {
             insets
         }
         findViewById<android.widget.Button>(R.id.historique).setOnClickListener {
-            startActivity(android.content.Intent(this, HistoriqueActivity::class.java))
+            startActivity(Intent(this, HistoriqueActivity::class.java))
         }
 
     }
-
+    private fun lancerSetup(nomJeu: String) {
+        val intent = Intent(this, SetupPlayerActivity::class.java)
+        intent.putExtra("JEU_CHOISI", nomJeu)
+        startActivity(intent)
+    }
 }

@@ -1,20 +1,25 @@
 package fr.kamisoris.socitygamescore
 
-import android.graphics.Color
 import android.graphics.Typeface
 import android.os.Bundle
 import android.text.Editable
 import android.text.InputType
 import android.text.TextWatcher
-import android.util.TypedValue
 import android.view.Gravity
+import android.view.View
+import android.widget.Button
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.graphics.toColorInt
-import androidx.core.widget.TextViewCompat
 import androidx.core.content.edit
+import androidx.core.graphics.toColorInt
+import org.json.JSONArray
+import org.json.JSONObject
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 class FarawayActivity : AppCompatActivity() {
 
@@ -25,9 +30,8 @@ class FarawayActivity : AppCompatActivity() {
         val grille = findViewById<LinearLayout>(R.id.grillescore)
         val partieJsonStr = intent.getStringExtra("PARTIE_SAUVEGARDEE")
         val modeLecture = partieJsonStr != null
-        val partieSauvegardee = if (modeLecture) org.json.JSONObject(partieJsonStr!!) else null
+        val partieSauvegardee = if (modeLecture) JSONObject(partieJsonStr) else null
 
-        // Si on vient de l'historique, on récupère les noms depuis la sauvegarde
         val joueurs = if (modeLecture) {
             val res = partieSauvegardee!!.getJSONArray("resultats")
             ArrayList<String>().apply {
@@ -40,39 +44,40 @@ class FarawayActivity : AppCompatActivity() {
         val casesPoints = Array(6) { mutableListOf<EditText>() }
         val textesTotaux = mutableListOf<TextView>()
 
-        // Ligne 0 : Noms des joueurs (sur 1 seule ligne, sans décalage négatif qui coupe à gauche)
-        val ligneNoms = creerLigne(poidsHauteur = 1.15f).apply {
-            translationY = 3f * resources.displayMetrics.density
-        }
+        // Ligne 0 : Noms des joueurs
+        val ligneNoms = creerLigne()
         for (col in 0 until 6) {
+            val nomNettoye = if (col < joueurs.size) joueurs[col].replace("\n", " ").trim() else ""
             val tvNom = TextView(this).apply {
                 layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f)
                 gravity = Gravity.CENTER
-                setPadding(2, 0, 2, 0)
-                text = if (col < joueurs.size) joueurs[col].replace("\n", " ").trim() else ""
+                includeFontPadding = false
+                text = nomNettoye
                 setTextColor("#131A38".toColorInt())
                 setTypeface(null, Typeface.BOLD)
-                maxLines = 1 // Garde uniquement maxLines = 1 (NE PAS mettre isSingleLine = true)
-                TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(
-                    this, 5, 11, 1, TypedValue.COMPLEX_UNIT_SP
-                )
+                maxLines = 1
+                textSize = when {
+                    nomNettoye.length > 9 -> 8f
+                    nomNettoye.length > 6 -> 10f
+                    else -> 12f
+                }
             }
             ligneNoms.addView(tvNom)
         }
-
         grille.addView(ligneNoms)
-
-
 
         // Lignes 1 à 9 : Cartes 1 à 8 + Sanctuaires (ligne 9)
         for (ligne in 1..9) {
-            val row = creerLigne(poidsHauteur = 1.0f)
+            val row = creerLigne()
             for (col in 0 until 6) {
                 val actif = col < joueurs.size
                 val editScore = EditText(this).apply {
                     layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f)
                     background = null
+                    minHeight = 0
+                    minWidth = 0
                     gravity = Gravity.CENTER
+                    includeFontPadding = false
                     setPadding(0, 0, 0, 0)
                     inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_SIGNED
                     setTextColor("#131A38".toColorInt())
@@ -97,11 +102,12 @@ class FarawayActivity : AppCompatActivity() {
         }
 
         // Ligne 10 : Totaux dans les cases orange T
-        val ligneTotaux = creerLigne(poidsHauteur = 1.15f)
+        val ligneTotaux = creerLigne()
         for (col in 0 until 6) {
             val tvTotal = TextView(this).apply {
                 layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f)
                 gravity = Gravity.CENTER
+                includeFontPadding = false
                 text = if (col < joueurs.size) "0" else ""
                 setTextColor("#131A38".toColorInt())
                 textSize = 16f
@@ -111,9 +117,10 @@ class FarawayActivity : AppCompatActivity() {
             ligneTotaux.addView(tvTotal)
         }
         grille.addView(ligneTotaux)
-        val btnSauvegarder = findViewById<android.widget.Button>(R.id.btnSauvegarder)
+
+        val btnSauvegarder = findViewById<Button>(R.id.btnSauvegarder)
         if (modeLecture) {
-            btnSauvegarder.visibility = android.view.View.GONE
+            btnSauvegarder.visibility = View.GONE
             val res = partieSauvegardee!!.getJSONArray("resultats")
             for (col in 0 until res.length()) {
                 val joueurObj = res.getJSONObject(col)
@@ -130,21 +137,20 @@ class FarawayActivity : AppCompatActivity() {
         btnSauvegarder.setOnClickListener {
             val prefs = getSharedPreferences("SocityGamePrefs", MODE_PRIVATE)
             val ancienHistorique = prefs.getString("HISTORIQUE_PARTIES", "[]")
-            val listeParties = org.json.JSONArray(ancienHistorique)
+            val listeParties = JSONArray(ancienHistorique)
 
-            val partie = org.json.JSONObject().apply {
+            val partie = JSONObject().apply {
                 put("jeu", "Faraway")
-                put("date", java.text.SimpleDateFormat("dd/MM/yyyy HH:mm", java.util.Locale.getDefault()).format(java.util.Date()))
+                put("date", SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault()).format(Date()))
 
-                val scoresJoueurs = org.json.JSONArray()
+                val scoresJoueurs = JSONArray()
                 for (col in joueurs.indices) {
-                    // Sauvegarde les 9 cases (cartes 1 à 8 + sanctuaires) de ce joueur
-                    val lignesJson = org.json.JSONArray()
+                    val lignesJson = JSONArray()
                     for (edit in casesPoints[col]) {
                         lignesJson.put(edit.text.toString())
                     }
 
-                    val joueurObj = org.json.JSONObject().apply {
+                    val joueurObj = JSONObject().apply {
                         put("nom", joueurs[col])
                         put("score", textesTotaux[col].text.toString().toIntOrNull() ?: 0)
                         put("lignes", lignesJson)
@@ -155,23 +161,20 @@ class FarawayActivity : AppCompatActivity() {
             }
 
             listeParties.put(partie)
-            prefs.edit().putString("HISTORIQUE_PARTIES", listeParties.toString()).apply()
+            prefs.edit { putString("HISTORIQUE_PARTIES", listeParties.toString()) }
 
-            android.widget.Toast.makeText(this, "Fiche complète sauvegardée !", android.widget.Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "Fiche complète sauvegardée !", Toast.LENGTH_SHORT).show()
         }
-
-
     }
 
-    private fun creerLigne(poidsHauteur: Float): LinearLayout {
+    private fun creerLigne(): LinearLayout {
         return LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 0,
-                poidsHauteur
+                1.0f
             )
         }
     }
-
 }

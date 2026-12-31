@@ -5,67 +5,131 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@drawable/mainfont"
     tools:context=".MainActivity">
 
-    <!-- 1. Titre fixé tout en haut et centré -->
+    <!-- 1. Titre fixé tout en haut en doré -->
     <TextView
         android:id="@+id/textView"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
+        android:layout_marginTop="44dp"
         android:text="@string/liste_des_jeux"
-        android:textSize="24sp"
+        android:textColor="#F3D57F"
+        android:textSize="26sp"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- 2. Bouton Historique fixé tout en bas et centré -->
+    <!-- 2. Bouton Historique assorti au thème doré -->
     <Button
         android:id="@+id/historique"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="32dp"
+        android:layout_marginBottom="40dp"
+        android:backgroundTint="#D4AF37"
         android:text="@string/historique"
+        android:textColor="#141118"
+        android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 
-    <!-- 3. Zone défilante au milieu contenant ta grille de jeux (2 colonnes) -->
+    <!-- 3. Zone défilante au milieu avec marge intérieure pour respecter les bordures dorées -->
     <ScrollView
         android:id="@+id/scrollJeux"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_marginStart="16dp"
+        android:layout_marginStart="36dp"
         android:layout_marginTop="24dp"
-        android:layout_marginEnd="16dp"
-        android:layout_marginBottom="16dp"
+        android:layout_marginEnd="36dp"
+        android:layout_marginBottom="20dp"
         app:layout_constraintBottom_toTopOf="@id/historique"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/textView">
 
-        <GridLayout
+        <LinearLayout
             android:id="@+id/grilleJeux"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:columnCount="2"
-            android:useDefaultMargins="true">
+            android:orientation="vertical">
 
-            <!-- Jeu 1 : Faraway (la boîte entière s'affiche sans être coupée grâce à fitCenter) -->
-            <ImageButton
-                android:id="@+id/farawayscore"
-                android:layout_width="0dp"
-                android:layout_height="180dp"
-                android:layout_columnWeight="1"
-                android:background="@null"
-                android:contentDescription="@string/launchfarawayscire"
-                android:scaleType="fitCenter"
-                app:srcCompat="@drawable/farawayboite" />
+            <!-- Ligne 1 : Faraway (gauche) et Flowers (droite) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:baselineAligned="false"
+                android:orientation="horizontal"
+                android:weightSum="2">
 
-            <!-- Pour ajouter un 2e jeu plus tard, il suffira de dupliquer ce bloc ImageButton ici ! -->
+                <!-- Jeu 1 : Faraway -->
+                <FrameLayout
+                    android:layout_width="0dp"
+                    android:layout_height="190dp"
+                    android:layout_margin="8dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/cadrefond"
+                    android:padding="18dp">
 
-        </GridLayout>
+                    <ImageButton
+                        android:id="@+id/farawayscore"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@null"
+                        android:contentDescription="@string/launchfarawayscire"
+                        android:scaleType="fitCenter"
+                        app:srcCompat="@drawable/farawayboite" />
+                </FrameLayout>
+
+                <!-- Jeu 2 : Flowers -->
+                <FrameLayout
+                    android:layout_width="0dp"
+                    android:layout_height="190dp"
+                    android:layout_margin="8dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/cadrefond"
+                    android:padding="18dp">
+
+                    <ImageButton
+                        android:id="@+id/Flowerscore"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@null"
+                        android:contentDescription="@string/lancer_le_score_flowers"
+                        android:scaleType="fitCenter"
+                        app:srcCompat="@drawable/flowerboite" />
+                </FrameLayout>
+            </LinearLayout>
+
+            <!-- Ligne 2 : 2 emplacements vides pour tes futurs jeux -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:baselineAligned="false"
+                android:orientation="horizontal"
+                android:weightSum="2">
+
+                <!-- Emplacement vide 3 -->
+                <FrameLayout
+                    android:layout_width="0dp"
+                    android:layout_height="190dp"
+                    android:layout_margin="8dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/cadrefond" />
+
+                <!-- Emplacement vide 4 -->
+                <FrameLayout
+                    android:layout_width="0dp"
+                    android:layout_height="190dp"
+                    android:layout_margin="8dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/cadrefond" />
+            </LinearLayout>
+
+        </LinearLayout>
+
     </ScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

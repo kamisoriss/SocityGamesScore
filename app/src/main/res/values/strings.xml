@@ -11,4 +11,6 @@
     <string name="sauvegarder_score">Sauvegarder score</string>
     <string name="historique">historique</string>
     <string name="historique_des_parties">Historique des parties</string>
+    <string name="lancer_le_score_flowers">Lancer le score Flowers</string>
+    <string name="flower_score"> flower score</string>
 </resources>

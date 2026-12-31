@@ -4,72 +4,93 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/white">
+    android:background="@drawable/mainfont">
 
-    <!-- 1. Titre rattaché en haut et centré -->
+    <!-- 1. Titre placé juste entre la fleur de lys et le séparateur doré -->
     <TextView
         android:id="@+id/titresetup"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="48dp"
+        android:layout_marginTop="76dp"
         android:text="@string/d_finir_les_joueurs"
-        android:textColor="@color/black"
+        android:textColor="#F3D57F"
         android:textSize="24sp"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- 2. Texte "Nombre de joueur:" rattaché sous le titre et à gauche -->
+    <!-- 2. Texte "Nombre de joueur:" descendu SOUS le séparateur doré et centré -->
     <TextView
         android:id="@+id/playernumber"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="24dp"
-        android:layout_marginTop="40dp"
+        android:layout_marginTop="68dp"
         android:text="@string/nombre_de_joueur"
-        android:textColor="@color/black"
+        android:textColor="#F5F0E6"
         android:textSize="18sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toStartOf="@id/numberplayer"
+        app:layout_constraintHorizontal_chainStyle="packed"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/titresetup" />
 
-    <!-- 3. Champ chiffre : hauteur wrap_content + minHeight 48dp pour qu'il soit visible et cliquable -->
+    <!-- 3. Champ chiffre collé proprement à droite du libellé -->
     <EditText
         android:id="@+id/numberplayer"
         android:layout_width="80dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="12dp"
-        android:layout_marginEnd="24dp"
+        android:layout_marginStart="14dp"
         android:autofillHints=""
+        android:background="@drawable/champ_dore"
         android:gravity="center"
         android:hint="@string/_2_6"
         android:inputType="number"
         android:maxLength="1"
         android:minHeight="48dp"
-        android:textColor="@color/black"
+        android:padding="8dp"
+        android:textColor="#F3D57F"
+        android:textColorHint="#80D4AF37"
+        android:textSize="18sp"
+        android:textStyle="bold"
         app:layout_constraintBaseline_toBaselineOf="@id/playernumber"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.049"
         app:layout_constraintStart_toEndOf="@id/playernumber" />
 
-    <LinearLayout
-        android:id="@+id/playernamefield"
+
+    <!-- 4. Zone défilante pour les noms des joueurs générés dynamiquement -->
+    <ScrollView
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="24dp"
-        android:layout_marginTop="24dp"
-        android:layout_marginEnd="24dp"
-        android:orientation="vertical"
+        android:layout_height="0dp"
+        android:layout_marginStart="36dp"
+        android:layout_marginTop="20dp"
+        android:layout_marginEnd="36dp"
+        android:layout_marginBottom="20dp"
+        app:layout_constraintBottom_toTopOf="@id/validatesetupplayer"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/numberplayer" />
+        app:layout_constraintTop_toBottomOf="@id/numberplayer">
 
+        <LinearLayout
+            android:id="@+id/playernamefield"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/panneau_royal"
+            android:orientation="vertical"
+            android:padding="16dp" />
+    </ScrollView>
+
+    <!-- 5. Bouton Valider assorti au thème doré -->
     <Button
         android:id="@+id/validatesetupplayer"
         android:layout_width="200dp"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="36dp"
+        android:layout_marginBottom="40dp"
+        android:backgroundTint="#D4AF37"
         android:text="@string/valider"
+        android:textColor="#141118"
+        android:textSize="16sp"
+        android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
